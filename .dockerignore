@@ -1,0 +1,17 @@
+.env
+**/.env
+.env.*
+**/.env.*
+!.env.ejemplo
+*.db
+**/*.db
+datos/
+**/datos/
+.envrc
+**/.envrc
+.git/
+.claude/
+.claude/settings.local.json
+pruebas/
+__pycache__/
+*.pyc

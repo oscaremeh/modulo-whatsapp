@@ -1,0 +1,22 @@
+# docker compose up -d --build   → deja el agente prendido y lo reinicia si se cae
+services:
+  agente:
+    build: .
+    env_file: .env
+    environment:
+      CEREBRO: api
+    ports:
+      # Solo desde esta misma máquina (lo normal: un proxy con HTTPS, como Caddy o nginx, o un
+      # túnel, le pasa los webhooks). Para abrirlo a toda la red cambia la línea por "8080:8080",
+      # y pon HTTPS delante: Meta y Zernio solo mandan webhooks a https://.
+      - "127.0.0.1:8080:8080"
+    volumes:
+      # Memoria de los clientes en un volumen con nombre (agente-datos): sobrevive a rebuilds y
+      # el usuario sin privilegios del contenedor puede escribir en él.
+      # Respaldo:  docker compose cp agente:/app/datos ./respaldo-datos
+      - agente-datos:/app/datos
+      - ./negocio:/app/negocio:ro   # cambias un precio y solo reinicias
+    restart: unless-stopped
+
+volumes:
+  agente-datos:
