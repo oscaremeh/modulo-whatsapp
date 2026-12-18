@@ -132,7 +132,7 @@ class Zernio:
     def crear_webhook(self, url: str, account_id: str) -> dict:
         """Webhook SOLO para este número (accountIds), así no recibe mensajes de tus otras cuentas."""
         return self._llamar("POST", f"{API}/webhooks", {
-            "name": "agente-whatsapp", "url": url, "events": ["message.received"],
+            "name": "modulo-whatsapp", "url": url, "events": ["message.received"],
             # /v2/webhooks ya crea webhooks v2 (Standard Webhooks, whsec_); no lleva payloadVersion.
             "accountIds": [account_id],
         }, idempotente=True)
