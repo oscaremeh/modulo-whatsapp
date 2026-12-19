@@ -9,8 +9,8 @@ COPY agente/ agente/
 COPY negocio/ negocio/
 ENV PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1 CEREBRO=api PUERTO=8080
 USER agente
-# La memoria de los clientes vive aquí: móntale un volumen o se borra en cada despliegue.
-VOLUME ["/app/datos"]
+# La memoria de los clientes vive en /app/datos: móntale un volumen o se borra en cada despliegue.
+# (Sin la instrucción VOLUME: Railway rechaza los Dockerfile que la traen.)
 EXPOSE 8080
 # Sano solo si /salud contesta 200 con "estado": "ok". Con "revisar" (falta una llave, la firma, la conexión,
 # o la memoria/PostgreSQL no responde) contesta 503: se lee el porqué del cuerpo y sale unhealthy.

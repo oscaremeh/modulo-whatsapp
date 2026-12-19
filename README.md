@@ -184,7 +184,7 @@ docker compose up -d --build
 
 Con Docker Compose, la memoria de los clientes vive en el volumen `agente-datos` y tu negocio en `./negocio`. El puerto solo se abre en tu propia compu (`127.0.0.1:8080`); el comentario en `docker-compose.yml` dice cómo abrirlo. En Railway o Render tienes dos opciones:
 
-- **Volumen** en `/app/datos` (lo más simple). Sin él, la memoria se borra en cada despliegue.
+- **Volumen** en `/app/datos` (lo más simple). Sin él, la memoria se borra en cada despliegue. En Railway agrega también la variable `RAILWAY_RUN_UID=0`: sus volúmenes llegan como de root y, sin ella, el agente no puede escribir su memoria.
 - **PostgreSQL**: pon `DATABASE_URL=postgresql://usuario:clave@host:5432/base` y la memoria se guarda ahí. No hace falta instalar nada: el agente trae su propio cliente de PostgreSQL (con SSL y SCRAM). Sin esa variable usa SQLite.
 
 `/despliega` te guía.
@@ -307,9 +307,9 @@ Probado en vivo = con WhatsApp, Claude o la base de datos de verdad, no simulado
 | Zernio por webhook v2 (`servidor` + URL pública): firma verificada, mensaje real contestado en unos 5 s | ✅ probado en vivo |
 | PostgreSQL caído en pleno uso: el webhook falla en 6 s, `/salud` avisa con 503 y se recupera solo | ✅ probado en vivo |
 | Meta (WhatsApp Cloud API) | ⚠️ sin probar en vivo (solo simulado) |
-| API de Anthropic con `ANTHROPIC_API_KEY` | ⚠️ sin probar en vivo (solo simulado) |
+| API de Anthropic con `ANTHROPIC_API_KEY` (contesta y pasa a humano) | ✅ probado en vivo |
 | Railway / Render | ⚠️ sin probar en vivo |
-| `python3 -m agente conexion` y `python3 -m agente sandbox` | ⚠️ sin probar en vivo |
+| `python3 -m agente conexion` y `python3 -m agente sandbox` (Zernio de verdad) | ✅ probado en vivo |
 
 ## Seguridad
 

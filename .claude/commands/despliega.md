@@ -23,7 +23,7 @@ Varios negocios en la misma máquina: un servicio por negocio, cada uno con su c
 1. El repo ya está en GitHub **privado**; créale un servicio desde ese repo. Ambos detectan el `Dockerfile` solos.
 2. Agrega las variables de su `.env` en el panel del servicio (Variables / Environment).
 3. La memoria necesita quedarse entre despliegues. Elige **una**:
-   - **Volumen** (lo más simple): un disco persistente montado en `/app/datos`. Sin él, la memoria de los clientes se borra en cada reinicio o despliegue.
+   - **Volumen** (lo más simple): un disco persistente montado en `/app/datos`. Sin él, la memoria de los clientes se borra en cada reinicio o despliegue. En Railway agrega también la variable `RAILWAY_RUN_UID=0` (sus volúmenes son de root; sin ella el agente no puede escribir su memoria).
    - **PostgreSQL**: si la plataforma le ofrece una base (Railway: «New → Database → PostgreSQL»), copia su URL de conexión a la variable `DATABASE_URL` del agente. No se instala nada: el agente habla con PostgreSQL por su cuenta. Si la base pide SSL, agrega `?sslmode=require` al final de la URL.
    Explícale la diferencia en una línea: el volumen es un archivo; PostgreSQL es una base aparte que la plataforma respalda.
 4. El puerto lo pone la plataforma (`PORT`); el agente lo toma solo.
